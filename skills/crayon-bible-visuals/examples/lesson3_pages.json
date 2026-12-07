@@ -1,0 +1,16 @@
+[
+  {"id": "john316", "type": "verse", "ref": "约翰福音 3：16上", "lines": ["[神爱世人]"], "art": "globe-heart"},
+  {"id": "rom323", "type": "verse", "ref": "罗马书 3：23上", "lines": ["因为[世人]", "都[犯了罪]"], "art": "cloud-crowd"},
+  {"id": "motto", "type": "motto", "label": "真理口令", "lines": ["耶稣是", "神的儿子！"]},
+  {"id": "eph17", "type": "golden", "ref": "以弗所书 1章7节上",
+   "lines": ["我们借这爱子的血得蒙救赎，", "过犯得以赦免。"],
+   "pinyin": ["wǒ men jiè zhè ài zǐ de xiě dé méng jiù shú", "guò fàn dé yǐ shè miǎn"], "art": "healing"},
+  {"id": "acts1631", "type": "verse", "ref": "使徒行传 16：31", "lines": ["当[信]主耶稣，", "你必[得救]！"], "art": "jesus-kid-pray"},
+  {"id": "isa535", "type": "verse", "ref": "以赛亚书 53：5", "lines": ["因祂受的刑罚", "我们得[平安]，", "因祂受的鞭伤", "我们得[医治]。"], "art": "cross-hearts"},
+  {"id": "john635", "type": "verse", "ref": "约翰福音 6：35", "lines": ["[我就是生命的粮]，", "到我这里来的必定不饿，", "信我的永远不渴。"], "art": "jesus-bread"},
+  {"id": "ps515", "type": "verse", "ref": "诗篇 51：5", "lines": ["我是在[罪孽]里生的，", "在我母亲怀胎的时候", "就有了[罪]。"], "art": "sin-heart"},
+  {"id": "acts2035", "type": "verse", "ref": "使徒行传 20：35", "lines": ["[施比受]", "[更为有福]"], "art": "share-kids"},
+  {"id": "noart", "type": "verse", "ref": "诗篇 23：1", "lines": ["耶和华是我的[牧者]，", "我必不致缺乏。"], "art": "none"},
+  {"id": "golden2", "type": "golden", "ref": "约翰福音 3：16", "lines": ["神爱世人，甚至将他的独生子赐给他们，", "叫一切信他的，不至灭亡，反得永生。"],
+   "pinyin": ["shén ài shì rén shèn zhì jiāng tā de dú shēng zǐ cì gěi tā men", "jiào yí qiè xìn tā de bú zhì miè wáng fǎn dé yǒng shēng"]}
+]

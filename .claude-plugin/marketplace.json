@@ -1,0 +1,11 @@
+{
+  "name": "crayon-bible-visuals",
+  "owner": { "name": "livingwater 主日学" },
+  "plugins": [
+    {
+      "name": "crayon-bible-visuals",
+      "source": "./",
+      "description": "主日学蜡笔风圣经插图：PPT 改画风、经文页、拼音金句、A4 打印教具。"
+    }
+  ]
+}
