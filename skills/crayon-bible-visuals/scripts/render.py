@@ -44,6 +44,13 @@ def find_chrome():
         p = shutil.which(name)
         if p:
             cands.append(p)
+    # 云端 Linux（claude.ai）常见：Playwright 自带的 Chromium
+    if sys.platform.startswith('linux'):
+        for root in (os.environ.get('PLAYWRIGHT_BROWSERS_PATH'), os.path.expanduser('~/.cache/ms-playwright'),
+                     '/opt/pw-browsers', '/ms-playwright', '/root/.cache/ms-playwright'):
+            if root:
+                for pat in ('chromium-*/chrome-linux*/chrome', 'chromium_headless_shell-*/*/*headless*shell'):
+                    cands += sorted(glob.glob(os.path.join(root, pat)), reverse=True)
     for c in cands:
         if c and os.path.exists(c):
             return c
@@ -53,7 +60,10 @@ def find_chrome():
 def _run(args):
     with tempfile.TemporaryDirectory() as prof:
         cmd = [find_chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
-               '--no-default-browser-check', f'--user-data-dir={prof}'] + args
+               '--no-default-browser-check', f'--user-data-dir={prof}']
+        if sys.platform.startswith('linux'):  # 容器里没有沙箱权限，/dev/shm 也很小
+            cmd += ['--no-sandbox', '--disable-dev-shm-usage']
+        cmd += args
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
 
 

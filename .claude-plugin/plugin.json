@@ -1,6 +1,6 @@
 {
   "name": "crayon-bible-visuals",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "主日学蜡笔风圣经插图：把故事 PPT 改成幼儿友好的蜡笔风，插入经文/真理口令/拼音金句页，导出单图，做 A4 打印教具。",
   "author": { "name": "livingwater 主日学" },
   "keywords": ["sunday-school", "bible", "pptx", "illustration", "crayon"]

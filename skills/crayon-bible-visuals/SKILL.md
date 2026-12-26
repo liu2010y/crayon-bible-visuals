@@ -1,7 +1,6 @@
 ---
 name: crayon-bible-visuals
 description: 主日学/儿童圣经课的蜡笔风（彩铅手绘）插图工具。用于：把圣经故事 PPT 里吓人或写实的图片改成幼儿友好的蜡笔风并生成新 pptx；在 PPT 指定位置插入经文页、真理口令页、金句页（带拼音）；把某页导出成单独图片；做 A4 打印用的教具素材（如五饼二鱼）合成 PDF。用户提到 蜡笔风、幼儿班、主日学 PPT、圣经故事视觉、金句视觉、经文页、真理口令、拼音金句、打印素材 时使用。
-argument-hint: "[pptx 路径或要做的事]"
 ---
 
 # 蜡笔风圣经教学插图
@@ -22,6 +21,14 @@ PY <SKILL>/scripts/check_env.py
 - `PY -m pip install python-pptx pillow`
 - 浏览器需要 Google Chrome 或 Microsoft Edge。Windows 一般自带 Edge。
 - 如果找不到浏览器，设置环境变量 `CHROME_PATH`。
+
+### 在 claude.ai 网页版 / 手机 App 里运行时
+
+- 这里是云端 Linux，用不到用户电脑上的浏览器。`render.py` 会自动找云端自带的 Chromium（包括 Playwright 的）。
+- 检查环境说找不到浏览器时，先试 `python3 -m playwright install chromium`；还不行就直接告诉用户「这个环境出不了图」，不要用别的画法凑合。
+- 用 `fc-list :lang=zh` 确认有中文字体。没有时先试着安装 Noto Sans CJK；装不上就告诉用户文字会显示成方框，不要交付。
+- 工作区建在当前可写的工作目录，不要写进 skill 目录或上传目录（可能只读）。
+- 做完后把新 PPT 作为文件交给用户下载，并把工作区打包成 zip 一起给，下次想接着改时让用户再上传。
 
 ## 1. 建工作区（必须）
 
@@ -44,7 +51,7 @@ PY <SKILL>/scripts/pptx_tools.py info "原.pptx" --extract 工作区/orig
 
 1. 写 `工作区/scenes.py`。
    - API 见 `<SKILL>/references/drawing-api.md`。
-   - 完整范例：`<SKILL>/examples/lesson6_scenes.py`（14 页），`examples/lesson3_scenes.py`（11 页，每页附了“为什么这样改”的说明）。
+   - 完整范例：`<SKILL>/examples/lesson6_scenes.py`（14 页），`examples/lesson3_scenes.py`（11 页，每页附了“为什么这样改”的说明）、`examples/storm_scenes.py`（12 页，海、船、风暴、地图）、`examples/lesson4_scenes.py`（7 页，人多的场景、走远的背影）。
    - 基本写法：
 
      ```python
@@ -90,6 +97,9 @@ PY <SKILL>/scripts/pptx_tools.py info "原.pptx" --extract 工作区/orig
    "pinyin": ["wǒ men jiè zhè ài zǐ de xiě dé méng jiù shú", "guò fàn dé yǐ shè miǎn"], "art": "healing"}
 ]
 ```
+
+金句通常是一套：第 1 页用 `golden`（整节经文），后面每页用 `explain`（小标题 `head` + 带拼音的解释）。
+原图有课程名页脚时，用 `foot` 照抄下来。
 
 ```
 PY <SKILL>/scripts/pages.py 工作区/pages.json 工作区/png --png
@@ -140,6 +150,8 @@ PY <SKILL>/scripts/pptx_tools.py build 工作区/plan.json
   - 页码按用户说话时看到的那一版来数。
   - 有歧义（比如用户说的是原来的第 N 页，还是插页后的第 N 页）时先问清楚。
 - 已经有同名文件时，会自动另存为 `_2`、`_3`，不会覆盖。
+- 原 PPT 末尾的空白页也要用 `keep` 保留；`keep` 会保留原来的切换和动画。
+- 图片写进 PPT 时会转成 JPG，核对时比画面，不要比 md5。
 - 生成后用 `pptx_tools.py info` 核对：总页数对不对，每一页是不是想要的那张图。
 
 ## 6. 其他产出

@@ -3,7 +3,7 @@
 给主日学同工用的 Claude Code 插件，主要做这几件事：
 
 - **把圣经故事 PPT 改画风**：把写实、可能吓到小朋友的图片，重画成蜡笔/彩铅风格，生成一份新的 PPT。
-- **插入经文类页面**：经文页、真理口令页、带拼音的金句页，可以插到指定的页后面。
+- **插入经文类页面**：经文页、真理口令页、带拼音的金句页和金句讲解页，可以插到指定的页后面。
 - **导出单张图片**：任意一页都能导出成 1920×1080 的图片。
 - **做 A4 打印教具**：例如五饼二鱼，每张纸一个物品，合成一个 PDF。
 
@@ -22,12 +22,7 @@
 
 ### 2. 安装插件
 
-这是**私有仓库**，安装前要满足两个条件：
-
-- 已经收到仓库邀请，并在 GitHub 上接受了；
-- 自己电脑上登录过 GitHub：装好 GitHub CLI（https://cli.github.com），运行 `gh auth login` 和 `gh auth setup-git`，各一次就行。
-
-然后在 Claude Code 里输入：
+在 Claude Code 里输入：
 
 ```
 /plugin install crayon-bible-visuals --marketplace liu2010y/crayon-bible-visuals
@@ -80,5 +75,5 @@ skills/crayon-bible-visuals/
 ├── SKILL.md            Claude 按这个流程工作
 ├── scripts/            画图库、出图、PPT 工具、经文页模板、A4 打印
 ├── references/         幼儿友好画面规则、画图 API 速查
-└── examples/           第三课、第六课的场景，经文页 spec，五饼二鱼打印素材
+└── examples/           第三、四、六课和风浪故事的场景，经文页 spec，五饼二鱼打印素材
 ```

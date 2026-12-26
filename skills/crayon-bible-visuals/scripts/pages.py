@@ -8,6 +8,8 @@
     {"id": "john316", "type": "verse", "ref": "约翰福音 3：16上", "lines": ["[神爱世人]"], "art": "globe-heart"},
     {"id": "rom323",  "type": "verse", "ref": "罗马书 3：23上", "lines": ["因为[世人]", "都[犯了罪]"], "art": "cloud-crowd"},
     {"id": "motto",   "type": "motto", "label": "真理口令", "lines": ["耶稣是", "神的儿子！"]},
+    {"id": "g2",      "type": "explain", "ref": "诗篇 116篇17节", "head": "又要求告耶和华的名：",
+       "lines": ["同时又继续向满有威严的神", "发出祷告和祈求。"], "pinyin": ["…", "…"], "art": "pray-kids", "foot": "第四课 金句视觉"},
     {"id": "eph17",   "type": "golden", "ref": "以弗所书 1章7节上",
        "lines": ["我们借这爱子的血得蒙救赎，", "过犯得以赦免。"],
        "pinyin": ["wǒ men jiè zhè ài zǐ de xiě dé méng jiù shú", "guò fàn dé yǐ shè miǎn"],
@@ -18,6 +20,8 @@
     jesus-bread / jesus-kid-pray / kid-point / healing / none（none 时文字居中）。
   - golden 的 pinyin 每行一串，用空格分隔，标点不写拼音；数量必须和汉字数一致。
     多音字要人工核对（例如 血 xiě/xuè、得 dé/de）。没给 pinyin 且装了 pypinyin 时会自动生成，但仍需核对。
+  - explain 是金句的逐句讲解页：蓝色小标题 head + 带拼音的解释，art 是右下角小图：pray-kids / gift / jesus-kid / none。
+  - 每页可加 "foot": "页脚小字"（课程名），用 | 分成两行；会放在左下角。
   - 每页可加 "bg": "#颜色" 改背景色。
   - 加 --png 会直接用 Chrome 出 1920x1080 的 PNG。
 """
@@ -28,7 +32,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit16 import (BLUE, FONT, INK, NAVY, RED, S, W, H, basket, heart, page, person, rays,  # noqa: E402
-                   sparkle, tag)
+                   sparkle, tag, T)
 for _s in (sys.stdout, sys.stderr):  # Windows 中文控制台默认 GBK，统一成 UTF-8 防止打印报错
     try:
         _s.reconfigure(encoding='utf-8', errors='replace')
@@ -249,7 +253,53 @@ def golden(spec):
     return bg, figs, tag(spec['ref']) + body + deco
 
 
-KIND = {'verse': verse, 'motto': motto, 'golden': golden}
+# ---------- 金句讲解页（右下角小图，y 不高于 190，避免碰到文字） ----------
+def _mini_pray():
+    return ([person(384, 258, .5, 'girl', 'closed', 'smile', ('pray', 'pray'), pose='kneel'),
+             person(432, 258, .5, 'kid', 'closed', 'smile', ('pray', 'pray'), pose='kneel', flip=True)],
+            heart(408, 186, 1) + sparkle(352, 212, 6) + sparkle(462, 206, 5))
+
+
+def _mini_gift():
+    gift = (S('M394 238 h30 v20 h-30 Z', '#f6a5c0') + S('M391 231 h36 v8 h-36 Z', '#f27b8f') + S('M406 231 h6 v27 h-6 Z', '#ffe07a')
+            + S('M409 231 Q394 216 397 228 Z M409 231 Q424 216 421 228 Z', '#ffe07a'))
+    return ([person(364, 258, .44, 'boy', 'happy', 'open', ('down', 'gesture')), gift],
+            heart(409, 208, 1) + sparkle(444, 222, 6) + sparkle(328, 214, 5))
+
+
+def _mini_jesus_kid():
+    return ([person(400, 258, .44, 'jesus', 'open', 'smile', ('down', 'reach'), reach=(52, -60)),
+             person(440, 258, .34, 'girl', 'happy', 'smile', ('down', 'down'), flip=True)],
+            heart(462, 198, .9) + sparkle(362, 212, 6))
+
+
+MINI = {'pray-kids': _mini_pray, 'gift': _mini_gift, 'jesus-kid': _mini_jesus_kid, 'none': lambda: ([], '')}
+
+
+def explain(spec):
+    lines = spec['lines']
+    pys = spec.get('pinyin') or [_auto_pinyin(_plain(x)) for x in lines]
+    size = min(30, 420 / max(len(_plain(x)) for x in lines) / 1.04)
+    body = ''.join(ruby(ln, py, 240, 124 + i * size * 1.8, size, '#a5502a') for i, (ln, py) in enumerate(zip(lines, pys)))
+    head = spec['head']
+    hw = len(head) * 22
+    heading = (f'<text x="40" y="65" font-size="22" font-weight="900" fill="{BLUE}" stroke="#fff" stroke-width="5" paint-order="stroke" '
+               f'letter-spacing="2" font-family="{FONT}">{head}</text>'
+               f'<path d="M40 73 Q{40+hw/2} 80 {40+hw} 73" fill="none" stroke="#e9893a" stroke-width="3.5" stroke-linecap="round"/>')
+    bg = (f'<rect width="{W}" height="{H}" fill="{spec.get("bg", "#fff1b8")}"/>' + rays(240, 300, 14, 120, 400, 180, 360, '#ffe58a')
+          + S('M-10 270 V244 Q160 232 300 242 T490 240 V270 Z', '#bfe0a0'))
+    figs, deco = MINI[spec.get('art', 'none')]()
+    return bg, figs, tag(spec['ref']) + heading + body + deco
+
+
+def with_foot(spec, scene):
+    """页脚小字（spec['foot']），| 分行。"""
+    bg, figs, deco = scene
+    rows = spec['foot'].split('|') if spec.get('foot') else []
+    return bg, figs, deco + ''.join(T(10, 266 - 9 * (len(rows) - 1 - i), t, 6.5, NAVY, anchor='start', weight=500) for i, t in enumerate(rows))
+
+
+KIND = {'verse': verse, 'motto': motto, 'golden': golden, 'explain': explain}
 
 
 def main():
@@ -260,7 +310,7 @@ def main():
     out = a[1]
     os.makedirs(out, exist_ok=True)
     for sp in specs:
-        html = page('pg' + re.sub(r'\W', '', sp['id']), *KIND[sp['type']](sp))
+        html = page('pg' + re.sub(r'\W', '', sp['id']), *with_foot(sp, KIND[sp['type']](sp)))
         path = os.path.join(out, sp['id'] + '.html')
         open(path, 'w', encoding='utf-8').write(html)
         print(path)

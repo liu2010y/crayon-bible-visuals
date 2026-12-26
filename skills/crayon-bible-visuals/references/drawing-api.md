@@ -45,6 +45,9 @@ from kit16 import *          # person, S, bubble, sparkle, heart, qmark, sky, st
 | `garden()` | 草地和树 |
 | `pool()` | 池子，放在 `sky()` 之后 |
 | `lake(horizon, shore)` | 加利利湖 |
+| `road(houses, sun)` | 村外的路，右上方有村子 |
+| `sea_calm(horizon)` / `storm_sky()` | 平静的海 / 风暴天空（柔和灰蓝） |
+| `waves(y, amp, wl, col)` | 一条波浪带，可叠几层；放在船后面和前面 |
 | `plain(col, ground)` | 纯色背景加地面，用于经文页 |
 
 ## 道具和装饰
@@ -52,6 +55,11 @@ from kit16 import *          # person, S, bubble, sparkle, heart, qmark, sky, st
 | 函数 | 说明 |
 |---|---|
 | `boat(x, y, s, sail)` | 船 |
+| `boat_crew(x, y, s, people, jesus_at, jesus_kw, mast, sail)` | 船和船上的人，船身盖住下半身 |
+| `tilt(内容, 角度, cx, cy)` | 倾斜（船在浪里摇） |
+| `back(x, y, s, who)` | 走远的背影 |
+| `ill(x, y, s, who, arms, flip, cheek)` | 病人（小创可贴 + 手臂绷带） |
+| `wind(x, y)` / `zzz(x, y)` / `bird_fly(x, y)` | 风 / 睡觉 / 飞鸟 |
 | `basket(x, y, s, fill='bread'\|'both'\|'five'\|None)` | 篮子 |
 | `crowd(rows, seed, skip)` | 坐着的人群 |
 | `rays(...)` | 光芒 |
@@ -60,6 +68,7 @@ from kit16 import *          # person, S, bubble, sparkle, heart, qmark, sky, st
 | `sparkle(x, y, r)` | 星星 |
 | `qmark(x, y, size)` | 问号 |
 | `bubble(x, y, w, h, 文字, 尾巴x, 尾巴y, 字号)` | 对话框，尾巴要指向说话的人 |
+| `bubble2(x, y, w, h, 第一行, 第二行, 尾巴x, 尾巴y, 字号)` | 两行对话框 |
 | `T(x, y, 文字, size, col, outline='#fff')` | 文字 |
 | `tag('罗马书 3：23上')` | 左上角出处标签 |
 
