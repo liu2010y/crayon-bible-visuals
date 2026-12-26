@@ -1,3 +1,14 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 教材原件和每课的工作区不要传上来
+*.ppt
+*.pptx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!.claude-plugin/icon.png
+orig*/
+*工作区/

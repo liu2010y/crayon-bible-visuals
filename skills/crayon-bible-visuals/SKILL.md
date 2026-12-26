@@ -51,7 +51,7 @@ PY <SKILL>/scripts/pptx_tools.py info "原.pptx" --extract 工作区/orig
 
 1. 写 `工作区/scenes.py`。
    - API 见 `<SKILL>/references/drawing-api.md`。
-   - 完整范例：`<SKILL>/examples/lesson6_scenes.py`（14 页），`examples/lesson3_scenes.py`（11 页，每页附了“为什么这样改”的说明）、`examples/storm_scenes.py`（12 页，海、船、风暴、地图）、`examples/lesson4_scenes.py`（7 页，人多的场景、走远的背影）。
+   - 完整范例：`<SKILL>/examples/lesson6_scenes.py`（14 页），`examples/lesson3_scenes.py`（11 页，每页附了“为什么这样画”的说明）、`examples/storm_scenes.py`（12 页，海、船、风暴、地图）、`examples/lesson4_scenes.py`（7 页，人多的场景、走远的背影）。
    - 基本写法：
 
      ```python

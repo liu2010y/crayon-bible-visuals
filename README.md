@@ -22,7 +22,14 @@
 
 ### 2. 安装插件
 
-在 Claude Code 里输入：
+**网页版 claude.ai**（不用装上面表格里的东西）：
+
+1. 用电脑浏览器打开 https://claude.ai/customize ，进 Plugins，点 Add → Add marketplace → Add from a repository。
+2. 填 `liu2010y/crayon-bible-visuals`，再安装里面的插件。
+3. 在 Settings → Capabilities 里打开代码执行（Code execution and file creation）。
+4. 新开对话，先说「检查一下蜡笔风插图的环境」。云端能不能出图取决于当时的环境，显示「环境就绪」再开始。
+
+**Claude Code** 里输入：
 
 ```
 /plugin install crayon-bible-visuals --marketplace liu2010y/crayon-bible-visuals
@@ -77,3 +84,9 @@ skills/crayon-bible-visuals/
 ├── references/         幼儿友好画面规则、画图 API 速查
 └── examples/           第三、四、六课和风浪故事的场景，经文页 spec，五饼二鱼打印素材
 ```
+
+## 许可证
+
+代码和本仓库里自己画的插图用 [MIT 许可证](LICENSE)。
+
+本仓库不包含、也不授权任何教材的原图、原 PPT 或教师本，它们的版权属于各自的权利人。用这个工具改编教材时，请自行确认有权使用和分享。

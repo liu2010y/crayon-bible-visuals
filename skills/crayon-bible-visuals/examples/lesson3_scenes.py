@@ -80,7 +80,7 @@ SCENES = [
         person(318, 266, .95, 'blind', 'closed', 'flat', ('rest', 'rest'), pose='sit',
                flip=True) + '<ellipse cx="318" cy="268" rx="18" ry="6" fill="#a8774d" stroke="#5a3d2b" stroke-width="2"/>'],
         qmark(122, 120, 30)),
-     '原图是耶稣和门徒的近景。补上了坐在路边的瞎子，故事一开始就能看出“看不见的人”在哪里。'),
+     '让坐在路边的瞎子也出现，故事一开始就能看出“看不见的人”在哪里。'),
     (3, '耶稣用泥抹在他的眼睛上', lambda: (street(), [
         person(255, 266, 1, 'blind', 'closed', 'smile', ('down', 'down'), flip=True),
         person(165, 266, 1, 'jesus', 'open', 'smile', ('down', 'reach'), reach=(76, -122)),
@@ -92,49 +92,49 @@ SCENES = [
         sparkle(90, 100, 12) + sparkle(195, 95, 10) + sparkle(110, 150, 6) + sparkle(185, 150, 7)
         + bubble(210, 60, 120, 34, '我看见了！', 196, 108, 15)
         + f'<text x="300" y="285" font-size="12" fill="#3b6f8f" font-family="{FONT}">西罗亚池子</text>'),
-     '原图和第1页是同一张。这里换成“在池子边洗完、看见了”，故事更连贯（如果想和原来一样，可以直接用第1页的图）。'),
+     '画“在池子边洗完、看见了”，和前后页连贯。'),
     (6, '邻居们议论：这不是那个瞎子吗？', lambda: (street(), [
         person(85, 262, .9, 'neighM', 'open', 'hmm', ('down', 'chin')),
         person(315, 262, .9, 'neighF', 'wide', 'o', ('gesture', 'down'), flip=True),
         person(200, 266, 1, 'blind', 'open', 'smile', ('down', 'gesture'))],
         qmark(70, 112, 36) + qmark(318, 108, 36) + bubble(215, 30, 120, 34, '是他吗？', 300, 108, 15)),
-     '原图右边有一张占满半屏的侧脸，压迫感最强。改成三人全身中景，用问号表示“大家在议论”。'),
+     '三人全身中景，用问号表示“大家在议论”。'),
     (7, '法利赛人叫来他的父母问话', lambda: (temple(), [
         person(70, 262, .88, 'mother', 'open', 'hmm', ('pray', 'pray'), brows='worried'),
         person(135, 264, .92, 'father', 'open', 'hmm', ('down', 'down'), brows='worried'),
         person(255, 266, 1, 'pharA', 'open', 'flat', ('down', 'point'), brows='frown', flip=True),
         person(345, 262, .82, 'blind', 'open', 'smile', ('down', 'down'))],
         qmark(232, 92, 34)),
-     '原图法利赛人横眉怒目、伸手指人。改成“皱眉+问号”，表现“他在问问题”，父母只是有点担心。'),
+     '用“皱眉+问号”，表现“他在问问题”，父母只是有点担心。'),
     (9, '父母说：他已经长大了，你们问他吧', lambda: (temple(), [
         person(255, 300, 1.25, 'mother', 'happy', 'smile', ('pray', 'pray')),
         person(150, 300, 1.32, 'father', 'open', 'open', ('gesture', 'gesture'))],
         bubble(36, 16, 230, 36, '他已经长大了，你们问他吧！', 120, 74, 14)),
-     '原图是父母的大特写（皱纹、缺牙），最容易被说吓人。保留“近一点”的构图，但换成圆脸、笑眼，再加一个对话框。'),
+     '近景也用圆脸、笑眼，再加一个对话框。'),
     (10, '他想：耶稣是谁呢？', lambda: (temple(), [
         person(185, 270, 1.1, 'blind', 'open', 'smile', ('down', 'chin'))],
         '<circle cx="250" cy="96" r="5" fill="#fff" stroke="#5a3d2b" stroke-width="2"/>'
         '<circle cx="264" cy="78" r="8" fill="#fff" stroke="#5a3d2b" stroke-width="2"/>'
         '<ellipse cx="320" cy="50" rx="58" ry="32" fill="#fff" stroke="#5a3d2b" stroke-width="2"/>'
         f'<text x="320" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3d2b" font-family="{FONT}">耶稣是谁呢？</text>'),
-     '原图是托腮的近景，前景有大块条纹衣服。改成全身托腮思考，加一个思考泡泡。'),
+     '全身托腮思考，加一个思考泡泡。'),
     (11, '法利赛人不高兴，把他赶了出去', lambda: (temple(), [
         person(85, 262, .92, 'pharB', 'open', 'hmm', ('fold', 'fold'), brows='frown'),
         person(165, 264, .95, 'pharA', 'open', 'flat', ('down', 'point'), brows='frown'),
         person(300, 266, .95, 'blind', 'open', 'smile', ('walk', 'down'), flip=True)],
         '<path d="M225 150 q22 -12 44 0" fill="none" stroke="#e9893a" stroke-width="4" stroke-linecap="round" marker-end=""/>'
         '<path d="M262 142 l8 8 l-11 3" fill="none" stroke="#e9893a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
-     '原图两个人张嘴怒吼、指着赶人，是最吓人的一张。改成“抱手臂、皱眉”和“指向门口”；被赶的人依然平静微笑。'),
+     '用“抱手臂、皱眉”和“指向门口”表示不高兴；被赶的人依然平静微笑。'),
     (13, '耶稣找到他，和他说话', lambda: (garden(), [
         person(150, 268, 1, 'jesus', 'open', 'smile', ('down', 'gesture')),
         person(262, 268, 1, 'blind', 'happy', 'smile', ('down', 'down'), flip=True)],
         heart(206, 92, 1.4) + sparkle(180, 70, 7) + sparkle(236, 66, 7)),
-     '原图本来就比较温和，主要是统一画风。'),
+     '两人面对面，用爱心和星星表现温暖。'),
     (16, '他说：主啊，我信！就拜耶稣', lambda: (garden(), [
         person(150, 268, 1, 'jesus', 'open', 'smile', ('down', 'reach'), reach=(66, -60)),
         person(260, 268, 1, 'blind', 'happy', 'smile', ('pray', 'pray'), pose='kneel', flip=True)],
         heart(262, 90, 1.5) + heart(292, 70, .9) + sparkle(230, 70, 8)),
-     '原图是俯身跪拜的背影，偏暗。改成正面跪下、双手合十、笑眯眯，耶稣伸手扶他。'),
+     '正面跪下、双手合十、笑眯眯，耶稣伸手扶他。'),
 ]
 
 def render(n):
